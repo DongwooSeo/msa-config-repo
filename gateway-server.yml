@@ -45,6 +45,11 @@ spring:
               uri: lb://user-service
               predicates:
                 - Path=/users/**
+
+            - id: concierge-route
+              uri: http://localhost:8087        # Eureka 미등록이라 lb:// 가 아니라 고정 주소 (1-2 💡)
+              predicates:
+                - Path=/concierge/**  
           httpclient:
             response-timeout: 10s
 
